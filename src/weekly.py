@@ -23,7 +23,41 @@ def schedule() -> tuple[dict[int, dt.date], dict[str, set[int]]]:
             for x in gl:
                 days[int(k)] = dt.datetime.fromtimestamp(x["date"] / 1000, ET).date()
                 games.setdefault(ab, set()).add(int(k))
+    _fill_gaps(days, games)
     return days, games
+
+
+DAY1 = dt.date(2026, 10, 20)   # scoring period 1
+
+
+def _fill_gaps(days: dict, games: dict) -> None:
+    """ESPN's fantasy schedule leaves some days blank (e.g. NBA Cup weeks) even when games are set.
+    Fill those days from the public scoreboard (cached; empty days are re-checked each run)."""
+    import requests
+    cache_path = RAW / "scoreboard_schedule.json"
+    cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    last = max(days) if days else 0
+    changed = False
+    for p in range(1, last + 1):
+        if p in days:
+            continue
+        day = DAY1 + dt.timedelta(days=p - 1)
+        key = day.strftime("%Y%m%d")
+        if not cache.get(key):
+            try:
+                r = requests.get("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+                                 params={"dates": key}, timeout=20).json()
+                cache[key] = sorted({ABBR.get(c["team"]["abbreviation"], c["team"]["abbreviation"])
+                                     for e in r.get("events", []) for c in e["competitions"][0]["competitors"]})
+                changed = True
+            except Exception:
+                continue
+        if cache.get(key):
+            days[p] = day
+            for ab in cache[key]:
+                games.setdefault(ab, set()).add(p)
+    if changed:
+        cache_path.write_text(json.dumps(cache))
 
 
 def fits(lineup_pos: list[list[str]], n_slots: int = 10) -> bool:

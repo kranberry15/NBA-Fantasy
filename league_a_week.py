@@ -27,6 +27,7 @@ def main():
     ap.add_argument("--claims", type=int, default=0)
     ap.add_argument("--drops", default="")
     ap.add_argument("--open", type=int, default=0)
+    ap.add_argument("--next", action="store_true", help="plan next week's matchup (before ESPN rolls over)")
     args = ap.parse_args()
     cfg = load_league("league_a")
     print(header(cfg))
@@ -39,6 +40,8 @@ def main():
     d = espn('league_a', ['mRoster', 'mTeam', 'mStatus', 'mMatchupScore'])
     names = {t['id']: t['name'].strip() for t in d['teams']}
     mp, latest = d['status']['currentMatchupPeriod'], d['status']['latestScoringPeriod']
+    if args.next:
+        mp += 1
     me = cfg['my_team_name']
     opp = next(names[m[s]['teamId']] for m in d['schedule'] if m['matchupPeriodId'] == mp
                for s in ('home', 'away') if me in (names[m['home']['teamId']], names[m['away']['teamId']])
@@ -46,6 +49,10 @@ def main():
     week = days[latest].isocalendar()[1]
     done = [p for p in sorted(days) if p <= latest and days[p].isocalendar()[1] == week]
     left = [p for p in sorted(days) if p > latest and days[p].isocalendar()[1] == week]
+    if args.next:
+        nxt = min(p for p in days if p > latest and days[p].isocalendar()[1] != week)
+        week = days[nxt].isocalendar()[1]
+        done, left = [], [p for p in sorted(days) if p >= nxt and days[p].isocalendar()[1] == week]
 
     def so_far(tn):
         so = {c: 0.0 for c in COLS}
