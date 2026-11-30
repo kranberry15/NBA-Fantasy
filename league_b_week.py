@@ -37,6 +37,7 @@ def main():
     ap.add_argument("--stream", default="", help="comma-separated players you are willing to stream away")
     ap.add_argument("--adds", type=int, default=4)
     ap.add_argument("--include-today", action="store_true", help="count today's games too (before they start)")
+    ap.add_argument("--next", action="store_true", help="plan next week's matchup (before ESPN rolls over)")
     args = ap.parse_args()
     cfg = load_league("league_b")
     print(header(cfg))
@@ -48,13 +49,17 @@ def main():
     # matchup weeks are Monday-Sunday; take the days left in this week from the pro schedule
     first_day = latest if args.include_today else latest + 1
     PER = [p for p in sorted(days) if p >= first_day and days[p].isocalendar()[1] == days[latest].isocalendar()[1]]
+    if args.next:
+        mp += 1
+        nxt = min(p for p in days if p > latest and days[p].isocalendar()[1] != days[latest].isocalendar()[1])
+        PER = [p for p in sorted(days) if p >= nxt and days[p].isocalendar()[1] == days[nxt].isocalendar()[1]]
     rosters = {names[t["id"]]: [e["playerPoolEntry"]["player"]["fullName"] for e in t["roster"]["entries"]
                                 if e["lineupSlotId"] != 13] for t in st["teams"]}
     opp = next(names[m[s]["teamId"]] for m in st["schedule"] if m["matchupPeriodId"] == mp
                for s in ("home", "away") if ME in (names[m["home"]["teamId"]], names[m["away"]["teamId"]])
                and names[m[s]["teamId"]] != ME)
-    score = {names[m[s]["teamId"]]: m[s].get("totalPointsLive") or 0 for m in st["schedule"]
-             if m["matchupPeriodId"] == mp for s in ("home", "away")}
+    score = {names[m[s]["teamId"]]: (m[s].get("totalPointsLive") or 0) if not args.next else 0
+             for m in st["schedule"] if m["matchupPeriodId"] == mp for s in ("home", "away")}
     fa = [n for n, s in fetch_rosters(cfg, load_env())["free_agents"] if s == "FREEAGENT" and n in b.index]
 
     def lineup(ns, p):
