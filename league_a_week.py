@@ -115,11 +115,17 @@ def main():
             roster = [i for i in mine if i not in dr] + list(adds)
             w2, f2 = report(roster, '')
             best.append((w2, sum(abs(f2[c] - fo[c]) / max(abs(fo[c]), 1e-9) * (1 if beat(f2[c], fo[c], c) else -1) for c in CATS),
-                         [P.at[a, 'name'] for a in adds], [P.at[x, 'name'] for x in dr]))
+                         [P.at[a, 'name'] for a in adds], [P.at[x, 'name'] for x in dr], f2))
     best.sort(key=lambda x: (-x[0], -x[1]))
     print(f"\nBest {args.claims} claim(s):")
     for b_ in best[:6]:
-        print(f"  {b_[0]}-{9 - b_[0]}  add {', '.join(b_[2])}  drop {', '.join(b_[3]) or '(open spot)'}")
+        flips = [f"{c} {'+' if beat(b_[4][c], fo[c], c) else '-'}" for c in CATS
+                 if beat(b_[4][c], fo[c], c) != beat(fm[c], fo[c], c)]
+        print(f"  {b_[0]}-{9 - b_[0]}  add {', '.join(b_[2])}  drop {', '.join(b_[3]) or '(open spot)'}"
+              + (f"  [flips: {', '.join(flips)}]" if flips else ""))
+    top = best[0][4]
+    print("  top pick by category: " + ", ".join(
+        f"{c} {top[c]:.3f}/{fo[c]:.3f}" if '%' in c else f"{c} {top[c]:.1f}/{fo[c]:.1f}" for c in CATS))
 
 
 if __name__ == "__main__":
