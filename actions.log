@@ -23,3 +23,4 @@
 2026-12-02T02:40Z | league_b | PLAN | Score 269.5-185.5 but proj tightened to ~1040-1000 (Brown + Duren OUT). Plan: drop Edey, IR Brown/Duren, add Vassell (Wed+Fri); Thu Mikal->Camara; Sat Vassell->Pritchard; Sun Holiday->Jaquez, Pritchard->Cam Johnson, Camara->Achiuwa (~1253). Murray-Boyles: 1 game left, no.
 2026-12-02T02:42Z | league_b | USER | Dropped Zach Edey, added Devin Vassell.
 2026-12-02T02:50Z | league_a | CHECK | Proj 6-3 vs EE (FG% now a loss .498/.506, STL win 38.2/37.3). No claim improves it. Wed: 11 playing for 10 slots -> bench John Collins (OG at PF); if Trey Murphy (DTD) sits, start Collins.
+2026-12-02T03:10Z | league_a | CORRECTION | Wed bench: Brandon Miller, not Collins. Exact calc: benching Miller halves FG% gap (-.0084 -> -.0042), keeps STL +0.7, 3PM +2.7. Earlier STL claim double-counted.
