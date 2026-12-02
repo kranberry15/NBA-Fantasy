@@ -3,6 +3,7 @@
 
   python3 league_b_week.py                         # rest of the current matchup week
   python3 league_b_week.py --stream "Saddiq Bey,Jrue Holiday" --adds 4
+  python3 league_b_week.py --stream "Mikal Bridges" --open 1   # e.g. drop an IR player, move an OUT starter to IR
 
 Players are valued at a blend of projection and this-season form (form weight grows with games
 played, capped at 60%). Each day the best lineup that fits PG/SG/SF/PF/C/G/F + 3 UTIL is started.
@@ -37,6 +38,7 @@ def main():
     ap.add_argument("--stream", default="", help="comma-separated players you are willing to stream away")
     ap.add_argument("--adds", type=int, default=4)
     ap.add_argument("--include-today", action="store_true", help="count today's games too (before they start)")
+    ap.add_argument("--open", type=int, default=0, help="adds that need no drop (e.g. drop an IR player and move an OUT starter to IR)")
     ap.add_argument("--next", action="store_true", help="plan next week's matchup (before ESPN rolls over)")
     args = ap.parse_args()
     cfg = load_league("league_b")
@@ -95,18 +97,19 @@ def main():
     ncen = lambda h: sum(b.loc[n, "primary"] == "C" for n in h)
     pool = [f for f in fa if b.loc[f, "inj"] not in ("OUT", "INJURY_RESERVE", "SUSPENSION")
             and (b.loc[f, "cur_gp"] or 0) >= 3 and b.loc[f, "mpg"] >= 20 and b.loc[f, "cur_fppg"] >= 0.8 * b.loc[f, "fppg"]]
-    plan = []
+    plan, opens = [], args.open
     for _ in range(args.adds):
         best = None
-        for d in [n for n in held if n in stream]:
+        for d in [n for n in held if n in stream] + ([None] if opens else []):
             for day in PER:
-                if held[d] > day:
+                if d is not None and held[d] > day:
                     continue
                 for f in pool:
                     if f in held or f in ended:
                         continue
                     h, e = dict(held), dict(ended)
-                    e[d] = (h.pop(d), day - 1)
+                    if d is not None:
+                        e[d] = (h.pop(d), day - 1)
                     h[f] = day
                     if ncen(h) > 3:
                         continue
@@ -117,6 +120,9 @@ def main():
             break
         t, d, f, day, held, ended = best
         stream.add(f)
+        if d is None:
+            opens -= 1
+            d = "(open spot)"
         plan.append((str(days[day])[5:], d, f, b.loc[f, "team"], round(value(b, f), 1), round(t - cur, 1)))
         cur = t
     print("\nStream plan (date = first day the new player counts; drop the old one before that day's games):")
