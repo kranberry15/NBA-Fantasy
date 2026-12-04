@@ -27,6 +27,7 @@ def main():
     ap.add_argument("--claims", type=int, default=0)
     ap.add_argument("--drops", default="")
     ap.add_argument("--open", type=int, default=0)
+    ap.add_argument("--min-games", type=int, default=2, help="free agents need at least this many games left")
     ap.add_argument("--next", action="store_true", help="plan next week's matchup (before ESPN rolls over)")
     args = ap.parse_args()
     cfg = load_league("league_a")
@@ -102,7 +103,7 @@ def main():
         return
     drops = [ix[n.strip()] for n in args.drops.split(',') if n.strip()]
     pool = [i for i in L.fa.index[:200] if P.at[i, 'inj'] not in ('OUT', 'INJURY_RESERVE')
-            and len([p for p in left if p in games.get(P.at[i, 'team'], set())]) >= 2]
+            and len([p for p in left if p in games.get(P.at[i, 'team'], set())]) >= min(args.min_games, len(left))]
     singles = []
     for f in pool:
         w1, _ = report(mine + [f], '')
@@ -123,6 +124,9 @@ def main():
                  if beat(b_[4][c], fo[c], c) != beat(fm[c], fo[c], c)]
         print(f"  {b_[0]}-{9 - b_[0]}  add {', '.join(b_[2])}  drop {', '.join(b_[3]) or '(open spot)'}"
               + (f"  [flips: {', '.join(flips)}]" if flips else ""))
+    if not best:
+        print("  no free agent has enough games left (try --min-games 1)")
+        return
     top = best[0][4]
     print("  top pick by category: " + ", ".join(
         f"{c} {top[c]:.3f}/{fo[c]:.3f}" if '%' in c else f"{c} {top[c]:.1f}/{fo[c]:.1f}" for c in CATS))
