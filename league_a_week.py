@@ -27,6 +27,8 @@ def main():
     ap.add_argument("--claims", type=int, default=0)
     ap.add_argument("--drops", default="")
     ap.add_argument("--open", type=int, default=0)
+    ap.add_argument("--without", default="", help="players to treat as gone (e.g. traded away)")
+    ap.add_argument("--with", dest="with_", default="", help="players to treat as on my roster (e.g. arriving by trade)")
     ap.add_argument("--min-games", type=int, default=2, help="free agents need at least this many games left")
     ap.add_argument("--next", action="store_true", help="plan next week's matchup (before ESPN rolls over)")
     args = ap.parse_args()
@@ -87,6 +89,9 @@ def main():
     beat = lambda x, y, c: (x < y) if c == 'TO' else (x > y)
     so_me, so_op = so_far(me), so_far(opp)
     mine, theirs = active(me), active(opp)
+    gone = {ix[n.strip()] for n in args.without.split(',') if n.strip()}
+    mine = [i for i in mine if i not in gone] + [ix[n.strip()] for n in args.with_.split(',')
+                                                  if n.strip() and P.at[ix[n.strip()], 'inj'] not in ('OUT', 'INJURY_RESERVE')]
     fo = final(so_op, theirs)
 
     def report(roster, label):
