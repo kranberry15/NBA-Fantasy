@@ -31,6 +31,7 @@ def main():
     ap.add_argument("--with", dest="with_", default="")
     ap.add_argument("--team", default="")
     ap.add_argument("--min-fair", type=float, default=-10, help="lowest name-value balance to show (negative = they lose on paper)")
+    ap.add_argument("--get", action="append", default=[], help="score exactly this package (comma-separated); repeatable")
     ap.add_argument("--realistic", action="store_true", help="only deals where what I get scores <= 110%% of what I give this season (FP/G)")
     args = ap.parse_args()
     cfg = load_league("league_b")
@@ -70,8 +71,12 @@ def main():
         their = [n for n in ros if n in b.index and b.loc[n, "inj"] != "OUT"]
         for ex in extras:
             g = give + ex
-            for k in (1, 2):
-                for q in itertools.combinations(their, k):
+            packs = [tuple(x.strip() for x in gg.split(",")) for gg in args.get] if args.get else \
+                [q for k in (1, 2) for q in itertools.combinations(their, k)]
+            for q in packs:
+                if any(n not in ros for n in q):
+                    continue
+                if True:
                     new = [n for n in mine if n not in g] + list(q)
                     cut = []
                     while len(new) > len(mine):
@@ -82,7 +87,7 @@ def main():
                         continue
                     gain = (team_val(new) - base) / weeks_left
                     fair = nv(g) - nv(q)
-                    if gain < 5 or fair < args.min_fair:
+                    if not args.get and (gain < 5 or fair < args.min_fair):
                         continue
                     cur = lambda ns: sum((b.loc[n, "cur_fppg"] if b.loc[n, "cur_fppg"] == b.loc[n, "cur_fppg"] else b.loc[n, "fppg"]) for n in ns)
                     cg, cq = cur(g), cur(q)
@@ -93,7 +98,7 @@ def main():
     print(f"\n{'gain FP/wk':>10} | {'fair':>5} | FP/G give vs get | team | you give -> you get | you cut")
     seen = {}
     for r in rows:
-        if seen.get(r[2], 0) >= 3:
+        if seen.get(r[2], 0) >= (99 if args.get else 3):
             continue
         seen[r[2]] = seen.get(r[2], 0) + 1
         print(f"{r[0]:>10} | {r[1]:>5} | {r[6]:>9} | {r[2]} | {r[3]} -> {r[4]}" + (f" | cut {r[5]}" if r[5] else ""))
