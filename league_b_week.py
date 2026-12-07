@@ -4,6 +4,7 @@
   python3 league_b_week.py                         # rest of the current matchup week
   python3 league_b_week.py --stream "Saddiq Bey,Jrue Holiday" --adds 4
   python3 league_b_week.py --stream "Mikal Bridges" --open 1   # e.g. drop an IR player, move an OUT starter to IR
+  python3 league_b_week.py --next --form --stream "Jrue Holiday"   # value on recent form; streamers need steady minutes
 
 Players are valued at a blend of projection and this-season form (form weight grows with games
 played, capped at 60%). Each day the best lineup that fits PG/SG/SF/PF/C/G/F + 3 UTIL is started.
@@ -25,7 +26,30 @@ from performance import espn
 ME = "Okc champs 2027"
 
 
+FORM: dict[str, tuple[float, float, float]] = {}   # name -> (last-10 FP/G, last-5 MPG, last-10 FP st.dev.)
+
+
+def load_form(b: pd.DataFrame, cfg: dict) -> None:
+    """Recent form from this season's game logs, scored with League B's own weights."""
+    from performance import load
+    _, _, cur, _ = load()
+    W = {k: float(v) for k, v in cfg["scoring"].items()}
+    cur = cur.copy()
+    cur["FP"] = sum(cur[k] * w for k, w in W.items() if k in cur)
+    ids = dict(zip(b.id, b.index))
+    for pid, g in cur.sort_values("period").groupby("player_id"):
+        if pid in ids and len(g) >= 5:
+            FORM[ids[pid]] = (g.FP.tail(10).mean(), g.MIN.tail(5).mean(), g.FP.tail(10).std())
+
+
 def value(b: pd.DataFrame, n: str) -> float:
+    if FORM and n in FORM:
+        # --form: half season blend, half last-10 games, so hot/cold streaks count
+        return 0.5 * _blend(b, n) + 0.5 * FORM[n][0]
+    return _blend(b, n)
+
+
+def _blend(b: pd.DataFrame, n: str) -> float:
     x = b.loc[n]
     gp = x.cur_gp if x.cur_gp == x.cur_gp else 0
     cur = x.cur_fppg if x.cur_fppg == x.cur_fppg else x.fppg
@@ -38,12 +62,15 @@ def main():
     ap.add_argument("--stream", default="", help="comma-separated players you are willing to stream away")
     ap.add_argument("--adds", type=int, default=4)
     ap.add_argument("--include-today", action="store_true", help="count today's games too (before they start)")
+    ap.add_argument("--form", action="store_true", help="value players half on last-10-game form; streamers need steady minutes")
     ap.add_argument("--open", type=int, default=0, help="adds that need no drop (e.g. drop an IR player and move an OUT starter to IR)")
     ap.add_argument("--next", action="store_true", help="plan next week's matchup (before ESPN rolls over)")
     args = ap.parse_args()
     cfg = load_league("league_b")
     print(header(cfg))
     b = pd.read_csv(PROCESSED / "league_b_board.csv").set_index("name")
+    if args.form:
+        load_form(b, cfg)
     days, games = schedule()
     st = espn("league_b", ["mStatus", "mMatchupScore", "mTeam", "mRoster"])
     mp, latest = st["status"]["currentMatchupPeriod"], st["status"]["latestScoringPeriod"]
@@ -96,7 +123,8 @@ def main():
     held, ended, cur = {n: first for n in me}, {}, mine_rest
     ncen = lambda h: sum(b.loc[n, "primary"] == "C" for n in h)
     pool = [f for f in fa if b.loc[f, "inj"] not in ("OUT", "INJURY_RESERVE", "SUSPENSION")
-            and (b.loc[f, "cur_gp"] or 0) >= 3 and b.loc[f, "mpg"] >= 20 and b.loc[f, "cur_fppg"] >= 0.8 * b.loc[f, "fppg"]]
+            and (b.loc[f, "cur_gp"] or 0) >= 3 and b.loc[f, "mpg"] >= 20 and b.loc[f, "cur_fppg"] >= 0.8 * b.loc[f, "fppg"]
+            and (not FORM or (f in FORM and FORM[f][1] >= 22 and FORM[f][2] <= 15))]
     plan, opens = [], args.open
     for _ in range(args.adds):
         best = None
@@ -124,6 +152,8 @@ def main():
             opens -= 1
             d = "(open spot)"
         plan.append((str(days[day])[5:], d, f, b.loc[f, "team"], round(value(b, f), 1), round(t - cur, 1)))
+        if FORM and f in FORM:
+            plan[-1] = plan[-1][:4] + (f"{plan[-1][4]}; last-10 {FORM[f][0]:.0f}, {FORM[f][1]:.0f} min",) + plan[-1][5:]
         cur = t
     print("\nStream plan (date = first day the new player counts; drop the old one before that day's games):")
     for x in plan:
