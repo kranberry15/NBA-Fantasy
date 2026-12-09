@@ -12,12 +12,13 @@ that need no drop (e.g. after moving an OUT player to IR). Claims process nightl
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import itertools
 
 from performance import espn, load
 from src.categories import CATS, LeagueA
 from src.common import header, load_league
-from src.weekly import schedule
+from src.weekly import DAY1, schedule
 
 COLS = ['PTS', 'REB', 'AST', 'STL', 'BLK', '3PM', 'TO', 'FGM', 'FGA', 'FTM', 'FTA']
 
@@ -49,7 +50,7 @@ def main():
     opp = next(names[m[s]['teamId']] for m in d['schedule'] if m['matchupPeriodId'] == mp
                for s in ('home', 'away') if me in (names[m['home']['teamId']], names[m['away']['teamId']])
                and names[m[s]['teamId']] != me)
-    week = days[latest].isocalendar()[1]
+    week = (DAY1 + dt.timedelta(days=latest - 1)).isocalendar()[1]   # works on game-less days too
     done = [p for p in sorted(days) if p <= latest and days[p].isocalendar()[1] == week]
     left = [p for p in sorted(days) if p > latest and days[p].isocalendar()[1] == week]
     if args.next:

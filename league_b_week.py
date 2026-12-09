@@ -20,7 +20,9 @@ import pandas as pd
 
 from src.common import PROCESSED, header, load_env, load_league
 from src.espn_league import fetch_rosters
-from src.weekly import fits, schedule
+import datetime as dt
+
+from src.weekly import DAY1, fits, schedule
 from performance import espn
 
 ME = "Okc champs 2027"
@@ -77,10 +79,11 @@ def main():
     names = {t["id"]: t["name"].strip() for t in st["teams"]}
     # matchup weeks are Monday-Sunday; take the days left in this week from the pro schedule
     first_day = latest if args.include_today else latest + 1
-    PER = [p for p in sorted(days) if p >= first_day and days[p].isocalendar()[1] == days[latest].isocalendar()[1]]
+    wk = (DAY1 + dt.timedelta(days=latest - 1)).isocalendar()[1]   # works on game-less days too
+    PER = [p for p in sorted(days) if p >= first_day and days[p].isocalendar()[1] == wk]
     if args.next:
         mp += 1
-        nxt = min(p for p in days if p > latest and days[p].isocalendar()[1] != days[latest].isocalendar()[1])
+        nxt = min(p for p in days if p > latest and days[p].isocalendar()[1] != wk)
         PER = [p for p in sorted(days) if p >= nxt and days[p].isocalendar()[1] == days[nxt].isocalendar()[1]]
     rosters = {names[t["id"]]: [e["playerPoolEntry"]["player"]["fullName"] for e in t["roster"]["entries"]
                                 if e["lineupSlotId"] != 13] for t in st["teams"]}
