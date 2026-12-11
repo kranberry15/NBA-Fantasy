@@ -129,13 +129,13 @@ free_agents:
   - WAIVERS
 - - Ace Bailey
   - WAIVERS
-- - Alex Sarr
-  - WAIVERS
 - - Matas Buzelis
   - WAIVERS
-- - Zach LaVine
+- - Alex Sarr
   - WAIVERS
 - - Rudy Gobert
+  - WAIVERS
+- - Zach LaVine
   - WAIVERS
 - - Ajay Mitchell
   - WAIVERS
@@ -167,9 +167,9 @@ free_agents:
   - WAIVERS
 - - Devin Vassell
   - WAIVERS
-- - Ryan Rollins
-  - WAIVERS
 - - Day'Ron Sharpe
+  - WAIVERS
+- - Ryan Rollins
   - WAIVERS
 - - Jaime Jaquez Jr.
   - WAIVERS
@@ -189,9 +189,9 @@ free_agents:
   - WAIVERS
 - - Peyton Watson
   - WAIVERS
-- - Tobias Harris
-  - WAIVERS
 - - Daniel Gafford
+  - WAIVERS
+- - Tobias Harris
   - WAIVERS
 - - Zach Edey
   - WAIVERS
@@ -217,9 +217,9 @@ free_agents:
   - WAIVERS
 - - Aaron Wiggins
   - WAIVERS
-- - Duncan Robinson
-  - WAIVERS
 - - Dillon Brooks
+  - WAIVERS
+- - Duncan Robinson
   - WAIVERS
 - - Keegan Murray
   - WAIVERS
@@ -235,11 +235,11 @@ free_agents:
   - WAIVERS
 - - P.J. Washington
   - WAIVERS
-- - Aday Mara
-  - WAIVERS
 - - Jimmy Butler III
   - WAIVERS
 - - Isaiah Joe
+  - WAIVERS
+- - Aday Mara
   - WAIVERS
 - - Rui Hachimura
   - WAIVERS
@@ -303,29 +303,29 @@ free_agents:
   - WAIVERS
 - - Mikel Brown Jr.
   - WAIVERS
-- - Buddy Hield
-  - WAIVERS
 - - Terrence Shannon Jr.
+  - WAIVERS
+- - Buddy Hield
   - WAIVERS
 - - Keldon Johnson
   - WAIVERS
 - - Brice Sensabaugh
   - WAIVERS
-- - De'Anthony Melton
-  - WAIVERS
 - - Yves Missi
+  - WAIVERS
+- - De'Anthony Melton
   - WAIVERS
 - - Ja'Kobe Walter
   - WAIVERS
 - - Scotty Pippen Jr.
+  - WAIVERS
+- - Danny Wolf
   - WAIVERS
 - - T.J. McConnell
   - WAIVERS
 - - Deandre Ayton
   - WAIVERS
 - - Keaton Wagler
-  - WAIVERS
-- - Danny Wolf
   - WAIVERS
 - - Naji Marshall
   - WAIVERS
@@ -367,13 +367,13 @@ free_agents:
   - WAIVERS
 - - Kevin Huerter
   - WAIVERS
-- - Kris Murray
-  - WAIVERS
 - - Isaiah Stewart
   - WAIVERS
-- - Ousmane Dieng
-  - WAIVERS
 - - Santi Aldama
+  - WAIVERS
+- - Kris Murray
+  - WAIVERS
+- - Ousmane Dieng
   - WAIVERS
 - - Dereck Lively II
   - WAIVERS
@@ -409,13 +409,13 @@ free_agents:
   - WAIVERS
 - - Sam Hauser
   - WAIVERS
-- - Allen Graves
-  - WAIVERS
 - - Kenrich Williams
   - WAIVERS
-- - Ziaire Williams
+- - Allen Graves
   - WAIVERS
 - - Bronny James
+  - WAIVERS
+- - Ziaire Williams
   - WAIVERS
 - - Tim Hardaway Jr.
   - WAIVERS
@@ -425,17 +425,17 @@ free_agents:
   - WAIVERS
 - - Tyrese Proctor
   - WAIVERS
-- - Kentavious Caldwell-Pope
-  - WAIVERS
 - - Jaylon Tyson
+  - WAIVERS
+- - Kentavious Caldwell-Pope
   - WAIVERS
 - - Taylor Hendricks
   - WAIVERS
 - - Russell Westbrook
   - WAIVERS
-- - Caleb Martin
-  - WAIVERS
 - - Walter Clayton Jr.
+  - WAIVERS
+- - Caleb Martin
   - WAIVERS
 - - Ryan Kalkbrenner
   - WAIVERS
@@ -445,11 +445,11 @@ free_agents:
   - WAIVERS
 - - Quenton Jackson
   - WAIVERS
-- - Jordan Walsh
-  - WAIVERS
 - - Bradley Beal
   - WAIVERS
 - - Bub Carrington
+  - WAIVERS
+- - Jordan Walsh
   - WAIVERS
 - - Trevon Brazile
   - WAIVERS
@@ -481,9 +481,9 @@ free_agents:
   - WAIVERS
 - - Sidy Cissoko
   - WAIVERS
-- - Javon Small
-  - WAIVERS
 - - Carter Bryant
+  - WAIVERS
+- - Javon Small
   - WAIVERS
 - - Jose Alvarado
   - WAIVERS
@@ -501,25 +501,25 @@ free_agents:
   - WAIVERS
 - - Luke Kennard
   - WAIVERS
-- - Dean Wade
-  - WAIVERS
 - - Goga Bitadze
   - WAIVERS
-- - Corey Kispert
+- - Dean Wade
   - WAIVERS
 - - Brandon Williams
   - WAIVERS
 - - Luke Kornet
   - WAIVERS
+- - Corey Kispert
+  - WAIVERS
 - - Moritz Wagner
+  - WAIVERS
+- - Trey Lyles
   - WAIVERS
 - - Labaron Philon Jr.
   - WAIVERS
 - - Ben Simmons
   - WAIVERS
 - - Christian Anderson
-  - WAIVERS
-- - Trey Lyles
   - WAIVERS
 - - Tacko Fall
   - WAIVERS
@@ -579,11 +579,11 @@ free_agents:
   - WAIVERS
 - - Vit Krejci
   - WAIVERS
+- - Jamison Battle
+  - WAIVERS
 - - Moses Moody
   - WAIVERS
 - - Dalton Knecht
-  - WAIVERS
-- - Jamison Battle
   - WAIVERS
 - - Khris Middleton
   - WAIVERS
@@ -771,8 +771,6 @@ free_agents:
   - WAIVERS
 - - Jalen McDaniels
   - WAIVERS
-- - Ryan Nembhard
-  - WAIVERS
 - - Jericho Sims
   - WAIVERS
 - - Dorian Finney-Smith
@@ -796,6 +794,8 @@ free_agents:
 - - Jalen Pickett
   - WAIVERS
 - - Chris Boucher
+  - WAIVERS
+- - Ryan Nembhard
   - WAIVERS
 - - Wang Zhelin
   - WAIVERS
