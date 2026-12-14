@@ -24,6 +24,8 @@ def schedule() -> tuple[dict[int, dt.date], dict[str, set[int]]]:
                 days[int(k)] = dt.datetime.fromtimestamp(x["date"] / 1000, ET).date()
                 games.setdefault(ab, set()).add(int(k))
     _fill_gaps(days, games)
+    # label each scoring period by its own day (a rescheduled game can carry another day's timestamp)
+    days = {p: DAY1 + dt.timedelta(days=p - 1) for p in days}
     return days, games
 
 
