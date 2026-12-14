@@ -30,6 +30,7 @@ def main():
     ap.add_argument("--open", type=int, default=0)
     ap.add_argument("--without", default="", help="players to treat as gone (e.g. traded away)")
     ap.add_argument("--with", dest="with_", default="", help="players to treat as on my roster (e.g. arriving by trade)")
+    ap.add_argument("--returns", default="", help='injured players and the day they come back, e.g. "Jalen Duren:12-17"')
     ap.add_argument("--min-games", type=int, default=2, help="free agents need at least this many games left")
     ap.add_argument("--next", action="store_true", help="plan next week's matchup (before ESPN rolls over)")
     args = ap.parse_args()
@@ -76,10 +77,15 @@ def main():
                 if e['lineupSlotId'] != 13 and e['playerPoolEntry']['player']['id'] in idmap
                 and P.at[idmap[e['playerPoolEntry']['player']['id']], 'inj'] not in ('OUT', 'INJURY_RESERVE')]
 
+    ret = {}
+    for r in [x for x in args.returns.split(',') if x.strip()]:
+        n, md = r.rsplit(':', 1)
+        ret[ix[n.strip()]] = next(p for p in days if str(days[p])[5:] == md.strip())
+
     def final(so, roster):
         f = dict(so)
         for p in left:
-            for i in sorted([i for i in roster if p in games.get(P.at[i, 'team'], set())],
+            for i in sorted([i for i in roster if p in games.get(P.at[i, 'team'], set()) and p >= ret.get(i, 0)],
                             key=lambda i: -P.at[i, 'z_total'])[:10]:
                 for c in COLS:
                     f[c] += float(P.at[i, f"{c.lower()}_pg"])
@@ -93,6 +99,7 @@ def main():
     gone = {ix[n.strip()] for n in args.without.split(',') if n.strip()}
     mine = [i for i in mine if i not in gone] + [ix[n.strip()] for n in args.with_.split(',')
                                                   if n.strip() and P.at[ix[n.strip()], 'inj'] not in ('OUT', 'INJURY_RESERVE')]
+    mine += [i for i in ret if i not in mine and i not in gone]
     fo = final(so_op, theirs)
 
     def report(roster, label):
