@@ -32,6 +32,7 @@ def main():
     ap.add_argument("--with", dest="with_", default="", help="players to treat as on my roster (e.g. arriving by trade)")
     ap.add_argument("--returns", default="", help='injured players and the day they come back, e.g. "Jalen Duren:12-17"')
     ap.add_argument("--min-games", type=int, default=2, help="free agents need at least this many games left")
+    ap.add_argument("--include-today", action="store_true", help="count today's games as still to play (use before they start)")
     ap.add_argument("--next", action="store_true", help="plan next week's matchup (before ESPN rolls over)")
     args = ap.parse_args()
     cfg = load_league("league_a")
@@ -52,8 +53,9 @@ def main():
                for s in ('home', 'away') if me in (names[m['home']['teamId']], names[m['away']['teamId']])
                and names[m[s]['teamId']] != me)
     week = (DAY1 + dt.timedelta(days=latest - 1)).isocalendar()[1]   # works on game-less days too
-    done = [p for p in sorted(days) if p <= latest and days[p].isocalendar()[1] == week]
-    left = [p for p in sorted(days) if p > latest and days[p].isocalendar()[1] == week]
+    cut = latest - 1 if args.include_today else latest
+    done = [p for p in sorted(days) if p <= cut and days[p].isocalendar()[1] == week]
+    left = [p for p in sorted(days) if p > cut and days[p].isocalendar()[1] == week]
     if args.next:
         nxt = min(p for p in days if p > latest and days[p].isocalendar()[1] != week)
         week = days[nxt].isocalendar()[1]
