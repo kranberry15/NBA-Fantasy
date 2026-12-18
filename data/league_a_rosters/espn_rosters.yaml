@@ -1,6 +1,6 @@
 league: league_a
 source: ESPN
-as_of: '2026-12-17'
+as_of: '2026-12-18'
 teams:
   Embiid ur Load:
   - Luka Doncic
@@ -15,7 +15,6 @@ teams:
   - Paul George
   - Fred VanVleet
   - Davion Mitchell
-  - Brandin Podziemski
   - Dejounte Murray
   - Ja Morant
   Okc Champs 2027:
@@ -76,10 +75,10 @@ teams:
   - Caleb Wilson
   - Cameron Boozer
   - Ty Jerome
-  - Jeremiah Fears
   - Ivica Zubac
-  - Jusuf Nurkic
   - Darius Garland
+  - Daniel Gafford
+  - Ayo Dosunmu
   Lebron's Tears:
   - Giannis Antetokounmpo
   - Cade Cunningham
@@ -101,14 +100,12 @@ faab_spent:
   Okc Champs 2027: 68
   Toronto Stars: 22
   EE SALA CUP NAMDE: 19
-  Abhinav's Awesome Team: 37
+  Abhinav's Awesome Team: 41
   Lebron's Tears: 36
 free_agents:
 - - Naz Reid
   - WAIVERS
 - - Damian Lillard
-  - WAIVERS
-- - Ayo Dosunmu
   - WAIVERS
 - - Jabari Smith Jr.
   - WAIVERS
@@ -116,21 +113,25 @@ free_agents:
   - WAIVERS
 - - De'Aaron Fox
   - WAIVERS
+- - Brandin Podziemski
+  - WAIVERS
 - - Mikal Bridges
   - WAIVERS
 - - RJ Barrett
-  - WAIVERS
-- - Darryn Peterson
   - WAIVERS
 - - Kon Knueppel
   - WAIVERS
 - - Zach LaVine
   - WAIVERS
+- - Darryn Peterson
+  - WAIVERS
 - - Norman Powell
   - WAIVERS
-- - Ajay Mitchell
+- - Jeremiah Fears
   - WAIVERS
 - - Matas Buzelis
+  - WAIVERS
+- - Ajay Mitchell
   - WAIVERS
 - - Rudy Gobert
   - WAIVERS
@@ -162,19 +163,17 @@ free_agents:
   - WAIVERS
 - - Christian Braun
   - WAIVERS
-- - Daniel Gafford
-  - WAIVERS
 - - Isaiah Hartenstein
   - WAIVERS
 - - Day'Ron Sharpe
   - WAIVERS
 - - Wendell Carter Jr.
   - WAIVERS
+- - DeMar DeRozan
+  - WAIVERS
 - - Jalen Smith
   - WAIVERS
 - - Jaime Jaquez Jr.
-  - WAIVERS
-- - DeMar DeRozan
   - WAIVERS
 - - Reed Sheppard
   - WAIVERS
@@ -190,27 +189,31 @@ free_agents:
   - WAIVERS
 - - Andrew Wiggins
   - WAIVERS
-- - Aaron Gordon
-  - WAIVERS
-- - Saddiq Bey
-  - WAIVERS
-- - Daniss Jenkins
+- - Toumani Camara
   - WAIVERS
 - - Dillon Brooks
   - WAIVERS
+- - Daniss Jenkins
+  - WAIVERS
+- - Saddiq Bey
+  - WAIVERS
+- - Aaron Gordon
+  - WAIVERS
 - - Zach Edey
   - WAIVERS
-- - Toumani Camara
+- - Jusuf Nurkic
   - WAIVERS
 - - Klay Thompson
-  - WAIVERS
-- - Peyton Watson
   - WAIVERS
 - - Kevin Porter Jr.
   - WAIVERS
 - - Jalen Williams
   - WAIVERS
+- - Peyton Watson
+  - WAIVERS
 - - Quentin Grimes
+  - WAIVERS
+- - Aday Mara
   - WAIVERS
 - - Myles Turner
   - WAIVERS
@@ -220,37 +223,35 @@ free_agents:
   - WAIVERS
 - - Jared McCain
   - WAIVERS
-- - Aday Mara
-  - WAIVERS
-- - Keegan Murray
+- - Aaron Wiggins
   - WAIVERS
 - - Kristaps Porzingis
   - WAIVERS
-- - Aaron Wiggins
+- - Keegan Murray
   - WAIVERS
 - - Duncan Robinson
-  - WAIVERS
-- - Brook Lopez
   - WAIVERS
 - - Jimmy Butler III
   - WAIVERS
 - - Nikola Vucevic
   - WAIVERS
-- - P.J. Washington
+- - Brook Lopez
   - WAIVERS
-- - Bones Hyland
+- - Kelly Oubre Jr.
+  - WAIVERS
+- - P.J. Washington
   - WAIVERS
 - - Rui Hachimura
   - WAIVERS
+- - Bones Hyland
+  - WAIVERS
 - - Isaiah Joe
+  - WAIVERS
+- - Neemias Queta
   - WAIVERS
 - - Egor Demin
   - WAIVERS
 - - Paul Reed
-  - WAIVERS
-- - Neemias Queta
-  - WAIVERS
-- - Kelly Oubre Jr.
   - WAIVERS
 - - Jalen Suggs
   - WAIVERS
@@ -258,17 +259,19 @@ free_agents:
   - WAIVERS
 - - Mikel Brown Jr.
   - WAIVERS
+- - Cameron Johnson
+  - WAIVERS
 - - Scoot Henderson
   - WAIVERS
-- - Cameron Johnson
+- - Kingston Flemings
   - WAIVERS
 - - Collin Sexton
   - WAIVERS
 - - Grayson Allen
   - WAIVERS
-- - Tari Eason
-  - WAIVERS
 - - Brayden Burries
+  - WAIVERS
+- - Tari Eason
   - WAIVERS
 - - Kris Dunn
   - WAIVERS
@@ -276,9 +279,9 @@ free_agents:
   - WAIVERS
 - - Alex Caruso
   - WAIVERS
-- - Kingston Flemings
-  - WAIVERS
 - - De'Andre Hunter
+  - WAIVERS
+- - Aaron Nesmith
   - WAIVERS
 - - Tre Jones
   - WAIVERS
@@ -286,11 +289,9 @@ free_agents:
   - WAIVERS
 - - Oso Ighodaro
   - WAIVERS
-- - Aaron Nesmith
+- - Anfernee Simons
   - WAIVERS
 - - Jaxson Hayes
-  - WAIVERS
-- - Anfernee Simons
   - WAIVERS
 - - Collin Murray-Boyles
   - WAIVERS
@@ -298,51 +299,51 @@ free_agents:
   - WAIVERS
 - - Precious Achiuwa
   - WAIVERS
+- - Naji Marshall
+  - WAIVERS
 - - Mitchell Robinson
   - WAIVERS
 - - Derrick Jones Jr.
+  - WAIVERS
+- - Malik Monk
   - WAIVERS
 - - Brice Sensabaugh
   - WAIVERS
 - - Bobby Portis
   - WAIVERS
-- - Malik Monk
-  - WAIVERS
-- - Danny Wolf
-  - WAIVERS
 - - T.J. McConnell
-  - WAIVERS
-- - Naji Marshall
-  - WAIVERS
-- - Yves Missi
-  - WAIVERS
-- - Ja'Kobe Walter
-  - WAIVERS
-- - De'Anthony Melton
-  - WAIVERS
-- - Deandre Ayton
-  - WAIVERS
-- - Keaton Wagler
-  - WAIVERS
-- - Scotty Pippen Jr.
-  - WAIVERS
-- - Keldon Johnson
   - WAIVERS
 - - Obi Toppin
   - WAIVERS
-- - Meleek Thomas
+- - Danny Wolf
   - WAIVERS
-- - Jaylen Wells
+- - Keaton Wagler
   - WAIVERS
-- - Jake LaRavia
-  - WAIVERS
-- - Jerami Grant
+- - Ja'Kobe Walter
   - WAIVERS
 - - Zaccharie Risacher
   - WAIVERS
-- - Terrence Shannon Jr.
+- - Yves Missi
+  - WAIVERS
+- - Deandre Ayton
+  - WAIVERS
+- - Scotty Pippen Jr.
+  - WAIVERS
+- - De'Anthony Melton
+  - WAIVERS
+- - Keldon Johnson
+  - WAIVERS
+- - Jake LaRavia
+  - WAIVERS
+- - Jaylen Wells
+  - WAIVERS
+- - Jerami Grant
   - WAIVERS
 - - Buddy Hield
+  - WAIVERS
+- - Meleek Thomas
+  - WAIVERS
+- - Terrence Shannon Jr.
   - WAIVERS
 - - Matisse Thybulle
   - WAIVERS
@@ -356,49 +357,49 @@ free_agents:
   - WAIVERS
 - - Mark Williams
   - WAIVERS
-- - Pelle Larsson
-  - WAIVERS
-- - Andre Drummond
-  - WAIVERS
 - - Dominick Barlow
-  - WAIVERS
-- - Santi Aldama
-  - WAIVERS
-- - Jamal Shead
-  - WAIVERS
-- - Charles Bassey
-  - WAIVERS
-- - Kevin Huerter
-  - WAIVERS
-- - Dereck Lively II
-  - WAIVERS
-- - D'Angelo Russell
-  - WAIVERS
-- - Isaiah Jackson
   - WAIVERS
 - - Morez Johnson Jr.
   - WAIVERS
-- - Mo Bamba
+- - Pelle Larsson
   - WAIVERS
-- - Sandro Mamukelashvili
+- - Santi Aldama
   - WAIVERS
-- - Isaiah Stewart
+- - Andre Drummond
   - WAIVERS
-- - Robert Williams III
+- - Jamal Shead
   - WAIVERS
-- - Landry Shamet
+- - Dereck Lively II
+  - WAIVERS
+- - Kevin Huerter
+  - WAIVERS
+- - Charles Bassey
+  - WAIVERS
+- - D'Angelo Russell
   - WAIVERS
 - - Luguentz Dort
   - WAIVERS
-- - Khaman Maluach
+- - Isaiah Jackson
   - WAIVERS
-- - Sidy Cissoko
+- - Landry Shamet
+  - WAIVERS
+- - Robert Williams III
+  - WAIVERS
+- - Mo Bamba
+  - WAIVERS
+- - Isaiah Stewart
+  - WAIVERS
+- - Sandro Mamukelashvili
+  - WAIVERS
+- - Khaman Maluach
   - WAIVERS
 - - Julian Strawther
   - WAIVERS
-- - Maxime Raynaud
+- - Sidy Cissoko
   - WAIVERS
 - - Donte DiVincenzo
+  - WAIVERS
+- - Maxime Raynaud
   - WAIVERS
 - - Kyle Filipowski
   - WAIVERS
@@ -408,91 +409,95 @@ free_agents:
   - WAIVERS
 - - Baylor Scheierman
   - WAIVERS
-- - Sam Hauser
+- - Caleb Martin
   - WAIVERS
 - - Goga Bitadze
   - WAIVERS
+- - Trevon Brazile
+  - WAIVERS
 - - Nolan Traore
+  - WAIVERS
+- - Sam Hauser
   - WAIVERS
 - - Bronny James
   - WAIVERS
-- - Trevon Brazile
+- - Tim Hardaway Jr.
   - WAIVERS
 - - Joan Beringer
   - WAIVERS
-- - Tim Hardaway Jr.
-  - WAIVERS
-- - Ja'Kobi Gillespie
-  - WAIVERS
-- - Sam Merrill
-  - WAIVERS
-- - Caleb Martin
-  - WAIVERS
-- - Kris Murray
+- - Isaiah Collier
   - WAIVERS
 - - Ziaire Williams
   - WAIVERS
-- - Isaiah Collier
-  - WAIVERS
-- - Kenrich Williams
+- - Sam Merrill
   - WAIVERS
 - - Kentavious Caldwell-Pope
   - WAIVERS
-- - Jaylon Tyson
+- - Kris Murray
+  - WAIVERS
+- - Kenrich Williams
   - WAIVERS
 - - Walter Clayton Jr.
   - WAIVERS
 - - Russell Westbrook
   - WAIVERS
-- - Tyrese Proctor
+- - Jaylon Tyson
   - WAIVERS
 - - Jordan Goodwin
+  - WAIVERS
+- - Tyrese Proctor
   - WAIVERS
 - - Ousmane Dieng
   - WAIVERS
 - - Ryan Kalkbrenner
   - WAIVERS
-- - Bradley Beal
-  - WAIVERS
 - - Max Strus
+  - WAIVERS
+- - Bradley Beal
   - WAIVERS
 - - Bub Carrington
   - WAIVERS
-- - Jamison Battle
+- - Ja'Kobi Gillespie
   - WAIVERS
 - - Max Christie
   - WAIVERS
-- - Quenton Jackson
-  - WAIVERS
-- - Herbert Jones
+- - Jamison Battle
   - WAIVERS
 - - Jaylin Williams
   - WAIVERS
-- - Bennett Stirtz
+- - Herbert Jones
   - WAIVERS
 - - Chris Paul
   - WAIVERS
-- - Noah Clowney
+- - Quenton Jackson
   - WAIVERS
-- - Tre Johnson
+- - Isaac Okoro
+  - WAIVERS
+- - Bennett Stirtz
   - WAIVERS
 - - Nikola Jovic
   - WAIVERS
-- - Gui Santos
-  - WAIVERS
 - - Gradey Dick
+  - WAIVERS
+- - Tre Johnson
   - WAIVERS
 - - Royce O'Neale
   - WAIVERS
+- - Gui Santos
+  - WAIVERS
 - - Marcus Smart
   - WAIVERS
-- - Carter Bryant
+- - Noah Clowney
   - WAIVERS
 - - Al Horford
+  - WAIVERS
+- - Carter Bryant
   - WAIVERS
 - - Allen Graves
   - WAIVERS
 - - Jose Alvarado
+  - WAIVERS
+- - Marvin Bagley III
   - WAIVERS
 - - GG Jackson
   - WAIVERS
@@ -500,11 +505,13 @@ free_agents:
   - WAIVERS
 - - Miles McBride
   - WAIVERS
-- - Isaac Okoro
+- - Corey Kispert
   - WAIVERS
 - - Javon Small
   - WAIVERS
-- - Marvin Bagley III
+- - Trey Lyles
+  - WAIVERS
+- - Dean Wade
   - WAIVERS
 - - Brandon Williams
   - WAIVERS
@@ -512,53 +519,49 @@ free_agents:
   - WAIVERS
 - - Jordan Walsh
   - WAIVERS
-- - Dean Wade
-  - WAIVERS
-- - Trey Lyles
+- - Ryan Conwell
   - WAIVERS
 - - Luke Kornet
   - WAIVERS
-- - Ryan Conwell
-  - WAIVERS
 - - Labaron Philon Jr.
-  - WAIVERS
-- - Mario Hezonja
-  - WAIVERS
-- - Tacko Fall
   - WAIVERS
 - - Ben Simmons
   - WAIVERS
+- - Tacko Fall
+  - WAIVERS
 - - Moritz Wagner
   - WAIVERS
-- - Corey Kispert
+- - Mario Hezonja
   - WAIVERS
 - - Ronald Holland II
   - WAIVERS
+- - Jock Landale
+  - WAIVERS
 - - Justin Champagnie
   - WAIVERS
-- - Taylor Hendricks
+- - Christian Anderson
   - WAIVERS
 - - Keon Ellis
   - WAIVERS
-- - AJ Green
+- - Taylor Hendricks
   - WAIVERS
 - - Nate Ament
   - WAIVERS
-- - Christian Anderson
+- - AJ Green
+  - WAIVERS
+- - Nique Clifford
   - WAIVERS
 - - Hugo Gonzalez
   - WAIVERS
 - - Harrison Barnes
   - WAIVERS
-- - Nique Clifford
-  - WAIVERS
 - - Hannes Steinbach
   - WAIVERS
-- - Jock Landale
-  - WAIVERS
-- - Javonte Green
+- - Jayson Kent
   - WAIVERS
 - - Adem Bona
+  - WAIVERS
+- - Javonte Green
   - WAIVERS
 - - Cam Whitmore
   - WAIVERS
@@ -566,33 +569,33 @@ free_agents:
   - WAIVERS
 - - Lonzo Ball
   - WAIVERS
+- - Zuby Ejiofor
+  - WAIVERS
 - - Jordan Clarkson
   - WAIVERS
 - - Jarace Walker
   - WAIVERS
 - - Patrick Williams
   - WAIVERS
+- - Jay Huff
+  - WAIVERS
 - - Seth Curry
   - WAIVERS
 - - Cameron Carr
   - WAIVERS
-- - Jay Huff
-  - WAIVERS
-- - Zuby Ejiofor
+- - Braden Smith
   - WAIVERS
 - - Sergio de Larrea
   - WAIVERS
 - - Vit Krejci
   - WAIVERS
-- - Svi Mykhailiuk
-  - WAIVERS
-- - Tolu Smith
-  - WAIVERS
 - - Moses Moody
   - WAIVERS
-- - Karlo Matkovic
+- - Jalen Slawson
   - WAIVERS
-- - Jayson Kent
+- - Svi Mykhailiuk
+  - WAIVERS
+- - Karlo Matkovic
   - WAIVERS
 - - Dalton Knecht
   - WAIVERS
@@ -600,69 +603,69 @@ free_agents:
   - WAIVERS
 - - Mike Conley
   - WAIVERS
-- - Jayden Quaintance
-  - WAIVERS
-- - Leaky Black
-  - WAIVERS
 - - Steven Adams
-  - WAIVERS
-- - Clint Capela
-  - WAIVERS
-- - Rob Dillingham
-  - WAIVERS
-- - Bogdan Bogdanovic
   - WAIVERS
 - - Yang Hansen
   - WAIVERS
-- - Braden Smith
+- - Clint Capela
+  - WAIVERS
+- - Jayden Quaintance
+  - WAIVERS
+- - Rob Dillingham
+  - WAIVERS
+- - Leaky Black
+  - WAIVERS
+- - Bogdan Bogdanovic
+  - WAIVERS
+- - Tolu Smith
   - WAIVERS
 - - Yanic Konan Niederhauser
   - WAIVERS
 - - Tyler Kolek
   - WAIVERS
+- - Kobe Sanders
+  - WAIVERS
 - - Grant Williams
   - WAIVERS
 - - Ebuka Okorie
-  - WAIVERS
-- - Gary Payton II
   - WAIVERS
 - - Tyus Jones
   - WAIVERS
 - - Luka Garza
   - WAIVERS
-- - Kobe Sanders
-  - WAIVERS
-- - Bryce McGowens
+- - Gary Payton II
   - WAIVERS
 - - Thanasis Antetokounmpo
   - WAIVERS
-- - Georges Niang
-  - WAIVERS
 - - Caris LeVert
   - WAIVERS
-- - Jalen Slawson
-  - WAIVERS
 - - Noa Essengue
+  - WAIVERS
+- - Jabari Walker
+  - WAIVERS
+- - Georges Niang
+  - WAIVERS
+- - Jarred Vanderbilt
+  - WAIVERS
+- - Leonard Miller
   - WAIVERS
 - - Terance Mann
   - WAIVERS
 - - Thomas Bryant
   - WAIVERS
-- - Jabari Walker
-  - WAIVERS
-- - Jarred Vanderbilt
+- - Bryce McGowens
   - WAIVERS
 - - Jeremy Sochan
-  - WAIVERS
-- - Sion James
-  - WAIVERS
-- - Leonard Miller
   - WAIVERS
 - - Chris Cenac Jr.
   - WAIVERS
 - - Tarris Reed Jr.
   - WAIVERS
+- - Sion James
+  - WAIVERS
 - - Will Richard
+  - WAIVERS
+- - Ryan Nembhard
   - WAIVERS
 - - Koa Peat
   - WAIVERS
@@ -670,27 +673,25 @@ free_agents:
   - WAIVERS
 - - Bol Bol
   - WAIVERS
-- - Kevon Looney
-  - WAIVERS
 - - Trayce Jackson-Davis
   - WAIVERS
 - - Cody Williams
   - WAIVERS
-- - Ryan Nembhard
+- - Kevon Looney
   - WAIVERS
 - - Jaylen Clark
   - WAIVERS
 - - Spencer Jones
   - WAIVERS
-- - Jordan McLaughlin
+- - Kyle Anderson
   - WAIVERS
 - - Larry Nance Jr.
   - WAIVERS
 - - Mohamed Diawara
   - WAIVERS
-- - Gary Trent Jr.
+- - Jordan McLaughlin
   - WAIVERS
-- - Kyle Anderson
+- - Gary Trent Jr.
   - WAIVERS
 - - Isaiah Evans
   - WAIVERS
@@ -698,15 +699,13 @@ free_agents:
   - WAIVERS
 - - Dylan Cardwell
   - WAIVERS
-- - Marcus Sasser
-  - WAIVERS
-- - Simone Fontecchio
-  - WAIVERS
-- - Zyon Pullin
-  - WAIVERS
 - - Will Riley
   - WAIVERS
 - - Olivier-Maxence Prosper
+  - WAIVERS
+- - Marcus Sasser
+  - WAIVERS
+- - Simone Fontecchio
   - WAIVERS
 - - Jase Richardson
   - WAIVERS
@@ -715,6 +714,8 @@ free_agents:
 - - Asa Newell
   - WAIVERS
 - - James Wiseman
+  - WAIVERS
+- - Zyon Pullin
   - WAIVERS
 - - Johnny Furphy
   - WAIVERS
@@ -728,8 +729,6 @@ free_agents:
   - WAIVERS
 - - Tre Mann
   - WAIVERS
-- - DeAndre Jordan
-  - WAIVERS
 - - Karim Lopez
   - WAIVERS
 - - Pacome Dadiet
@@ -738,7 +737,9 @@ free_agents:
   - WAIVERS
 - - Chris Youngblood
   - WAIVERS
-- - Pete Nance
+- - Baba Miller
+  - WAIVERS
+- - DeAndre Jordan
   - WAIVERS
 - - Jaden Ivey
   - WAIVERS
@@ -746,11 +747,13 @@ free_agents:
   - WAIVERS
 - - Rayan Rupert
   - WAIVERS
+- - Pete Nance
+  - WAIVERS
+- - Ron Harper Jr.
+  - WAIVERS
 - - Jonas Valanciunas
   - WAIVERS
 - - Tristan Vukcevic
-  - WAIVERS
-- - Baba Miller
   - WAIVERS
 - - Liam McNeeley
   - WAIVERS
@@ -763,8 +766,6 @@ free_agents:
 - - Kevin Love
   - WAIVERS
 - - Zach Collins
-  - WAIVERS
-- - Ron Harper Jr.
   - WAIVERS
 - - Emanuel Sharp
   - WAIVERS
@@ -784,6 +785,8 @@ free_agents:
   - WAIVERS
 - - Jalen McDaniels
   - WAIVERS
+- - Gabe Vincent
+  - WAIVERS
 - - Jericho Sims
   - WAIVERS
 - - Dorian Finney-Smith
@@ -800,11 +803,11 @@ free_agents:
   - WAIVERS
 - - Spencer Dinwiddie
   - WAIVERS
+- - Cole Anthony
+  - WAIVERS
 - - Tidjane Salaun
   - WAIVERS
 - - Craig Porter Jr.
-  - WAIVERS
-- - Pat Spencer
   - WAIVERS
 - - Jalen Pickett
   - WAIVERS
@@ -812,9 +815,9 @@ free_agents:
   - WAIVERS
 - - Wang Zhelin
   - WAIVERS
-- - Gabe Vincent
-  - WAIVERS
 - - Johni Broome
+  - WAIVERS
+- - Jordan Miller
   - WAIVERS
 - - Adou Thiero
   - WAIVERS
@@ -826,7 +829,7 @@ free_agents:
   - WAIVERS
 - - Jonathan Isaac
   - WAIVERS
-- - Cole Anthony
+- - Pat Spencer
   - WAIVERS
 - - Jae'Sean Tate
   - WAIVERS
@@ -842,11 +845,7 @@ free_agents:
   - WAIVERS
 - - Rade Zagorac
   - WAIVERS
-- - Jordan Miller
-  - WAIVERS
 - - Alex Karaban
-  - WAIVERS
-- - Norchad Omier
   - WAIVERS
 - - Omer Yurtseven
   - WAIVERS
@@ -896,11 +895,11 @@ free_agents:
   - WAIVERS
 - - Henri Veesaar
   - WAIVERS
+- - Norchad Omier
+  - WAIVERS
 - - Udonis Haslem
   - WAIVERS
 - - Boban Marjanovic
   - WAIVERS
 - - Jaylen Nowell
-  - WAIVERS
-- - Nae'Qwan Tomlin
   - WAIVERS
