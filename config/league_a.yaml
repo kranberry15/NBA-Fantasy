@@ -24,7 +24,7 @@ waivers:
   type: faab
   budget: 200
   min_bid: 1
-  process: "Daily 09:00 ET (21:00 HKT)"   # ESPN settings (changed 2 Nov 2026, was Sunday only); 48h min on waivers
+  process: "Daily 09:00 ET (22:00 HKT in winter, 21:00 HKT in summer DST)"   # ESPN settings (changed 2 Nov 2026, was Sunday only); 48h min on waivers
   tiebreak: inverse_standings_weekly_reset
 
 trades:
