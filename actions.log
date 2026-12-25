@@ -93,3 +93,4 @@
 2026-12-24T03:45:00Z [A] REVISED: Ausar recent form strong (L10 12.6/8.5/6.6, .552 FG, 1.3 blk) - keep. REC claim Mikal Bridges, drop Naz Reid (L10 .381 FG, 3.6 TO) by Thu 24 Dec 22:00 HKT: model +0.3 season, better on form. No effect this week. Pending approval.
 2026-12-24T04:00:00Z [A] USER approved: claim Mikal Bridges, drop Naz Reid (user to submit on ESPN by Thu 24 Dec 22:00 HKT).
 2026-12-24T04:10:00Z STATUS Wk10 (new container; .env restored from user, git-ignored): [A] live 7-2, proj 7-2 (FG% now W .476/.469; FT% .775/.777 L; TO L). [B] 768.5-718.5, proj 1537-1276.
+2026-12-25T04:10:00Z [A] Mikal claim confirmed (Naz Reid gone). TRADE OFFERS from EE: (1) LaMelo for Trae Young+Siakam: model +1.07 only if drop Ausar (in strong form); LaMelo->Siakam alone -3.3, ->Trae alone -1.6, with Edgecombe drop -2.3. (2) LaMelo+Murray for SGA+Acuff+Siakam: +0.39 best case (drop Ausar), else negative. REC decline both.
