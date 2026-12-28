@@ -7,3 +7,4 @@
   - League A waivers process 09:00 ET = 22:00 HKT (winter; 21:00 HKT during US daylight time).
 - Short answers, tables, numbers, plain English. Name the league on every report.
 - Recommend only; the user makes every move. Log recommendations and results to actions.log.
+- League B add limit is **one per NBA game day in the matchup week**, not a flat 7: 7 in a full week, 6 with a game-less day (e.g. Christmas Eve), 4 in the All-Star weeks (15-21 Feb, 22-28 Feb 2027). `league_b_week.py` prints limit/used/left; always check it before planning streams.

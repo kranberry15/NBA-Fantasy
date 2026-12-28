@@ -27,7 +27,7 @@ roster:
 waivers:
   type: rolling            # not FAAB; 1-day waiver, order moves to last after claim, never resets
   waiver_days: 1
-  max_acquisitions_per_week: 7     # "7 (for 7-day matchups)" per ESPN League Info; scaled for shorter weeks
+  max_acquisitions_per_week: game_days   # ESPN: 1 per scoring period = NBA game days in the week (7 normal, 6 with a game-less day, 4 near All-Star). Verified from all teams' usage, 28 Dec 2026
   undroppable_list: true
 
 trades:

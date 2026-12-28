@@ -92,6 +92,16 @@ def main():
                and names[m[s]["teamId"]] != ME)
     score = {names[m[s]["teamId"]]: (m[s].get("totalPointsLive") or 0) if not args.next else 0
              for m in st["schedule"] if m["matchupPeriodId"] == mp for s in ("home", "away")}
+    # ESPN limit: 1 add per scoring period, i.e. one per NBA game day in the matchup week
+    # (6 in a week with a game-less day, 4 around the All-Star break), not a flat 7.
+    wk_all = days[PER[0]].isocalendar()[1]
+    limit = sum(1 for p in days if days[p].isocalendar()[1] == wk_all)
+    mine_t = next(t for t in st["teams"] if names[t["id"]] == ME)
+    used = 0 if args.next else (mine_t.get("transactionCounter", {}).get("matchupAcquisitionTotals", {}).get(str(mp), 0))
+    print(f"  add limit this week: {limit} (game days) | used {used} | left {limit - used}")
+    if args.adds > limit - used:
+        print(f"  NOTE: --adds {args.adds} is more than the {limit - used} adds left; capping.")
+        args.adds = max(0, limit - used)
     fa = [n for n, s in fetch_rosters(cfg, load_env())["free_agents"] if s == "FREEAGENT" and n in b.index]
 
     def lineup(ns, p):
