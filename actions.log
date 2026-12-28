@@ -102,3 +102,4 @@
 2026-12-28T03:00:00Z [A] PLAN Wk11 vs Toronto Stars: proj 7-2 (FG% tie .487, TO L). REC claim Isaiah Hartenstein, drop Matas Buzelis by Mon 28 Dec 22:00 HKT -> 8-1 (flips FG%). Pending approval.
 2026-12-28T03:00:00Z [B] PLAN Wk11 vs Mamba Flurry (6 players OUT incl Luka, Siakam): proj 1486-989. REC Nesmith->Tari Eason (HOU 4g) and Edey->Brayden Burries (MIL 4g), both before Wed 30 Dec ~08:00 HKT. Hold other 5 adds. Pending approval.
 2026-12-28T03:20:00Z [A] TRADE OFFER from Toronto (Wk11 opp): Aday Mara for Ausar Thompson. Season model -0.36 me / +0.24 TOR (lose AST/STL, Mara FT .50). Wk11 would flip FG% (8-1) but Hartenstein-for-Buzelis claim does same. REC decline.
+2026-12-28T03:45:00Z [B] PLAYOFF SIM (20k, mu=avg/last4 blend): 16.9% (matches ESPN 17%). +100 FP/wk -> 45%, +200 FP/wk -> 72%. Strategy: use all 7 adds every week from now. Remaining: Mamba, D-String, Court Kings, Puttur, BCG, MLE, Gentle Giants, G-Dawgs, Lavar.
