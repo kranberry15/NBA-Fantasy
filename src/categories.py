@@ -3,11 +3,14 @@
 Per-game projections come from the same game-log model as League B (minutes, age, per-minute
 rates). FG% and FT% are scored by volume impact: (player% - league%) x attempts.
 TO is negative. Availability (projected games / 82) scales a player's weekly contribution.
+Recent form: per-game stats are blended with the last 10 games, shrunk by sample size
+(weight 0.35 at 10 games; env LEAGUE_A_FORM=0 turns it off).
 """
 from __future__ import annotations
 
 import itertools
 import math
+import os
 
 import numpy as np
 import pandas as pd
@@ -21,8 +24,47 @@ COUNT = {"3PM": "3pm_pg", "REB": "reb_pg", "AST": "ast_pg", "STL": "stl_pg", "BL
 GAMES_PER_WEEK = 3.5
 
 
-def load_players() -> pd.DataFrame:
+FORM_WEIGHT = float(os.environ.get("LEAGUE_A_FORM", 0.35))   # 0 = season projection only
+FORM_STATS = {"pts_pg": "PTS", "reb_pg": "REB", "ast_pg": "AST", "stl_pg": "STL", "blk_pg": "BLK",
+              "to_pg": "TO", "3pm_pg": "3PM", "fgm_pg": "FGM", "fga_pg": "FGA", "ftm_pg": "FTM", "fta_pg": "FTA"}
+
+
+def blend_form(proj: float, recent: float, n: int, weight: float = FORM_WEIGHT, full_at: int = 10) -> float:
+    """Shrink recent form toward the projection by sample size: weight x min(n, full_at)/full_at.
+    Fewer than 5 recent games: no form signal at all (too noisy)."""
+    if n < 5 or recent != recent:
+        return proj
+    w = weight * min(n, full_at) / full_at
+    return (1 - w) * proj + w * recent
+
+
+def apply_form(df: pd.DataFrame, weight: float = FORM_WEIGHT) -> pd.DataFrame:
+    """Blend each per-game stat with the player's last-10-game average (this season's logs).
+    Makes the model see role changes (a new starter, a demotion) weeks before the season line does."""
+    if weight <= 0:
+        return df
+    try:
+        from performance import load            # top-level module; only available from the repo root
+        _, _, cur, _ = load()
+    except Exception:
+        return df
+    df = df.copy()
+    last = cur.sort_values("period").groupby("player_id").tail(10)
+    agg = last.groupby("player_id")[list(FORM_STATS.values())].mean()
+    cnt = last.groupby("player_id").size()
+    for i, pid in df.id.items():
+        if pid not in agg.index:
+            continue
+        n = int(cnt[pid])
+        for col, st in FORM_STATS.items():
+            df.at[i, col] = blend_form(df.at[i, col], float(agg.at[pid, st]), n, weight)
+    df.attrs["form_weight"] = weight
+    return df
+
+
+def load_players(form: float = FORM_WEIGHT) -> pd.DataFrame:
     df = pd.read_csv(PROCESSED / "league_b_board.csv")  # league-neutral stat projections live here too
+    df = apply_form(df, form)
     df["avail"] = (df.g_proj / 82).clip(0, 1)
     # 2 IR slots + daily streaming cover most missed games, so injury *history* is softened;
     # players listed OUT right now keep their full penalty.
@@ -87,8 +129,8 @@ def team_week(players: pd.DataFrame) -> dict:
 
 
 class LeagueA:
-    def __init__(self, my_team: str = "Okc Champs 2027"):
-        self.players = add_zscores(load_players())
+    def __init__(self, my_team: str = "Okc Champs 2027", form: float = FORM_WEIGHT):
+        self.players = add_zscores(load_players(form))
         self.by_norm = {norm_name(n): i for i, n in self.players.name.items()}
         src = load_rosters()
         self.source = f"{src.get('source', 'screenshot')} ({src.get('as_of')})"
