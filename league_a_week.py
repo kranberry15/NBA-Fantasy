@@ -12,6 +12,7 @@ that need no drop (e.g. after moving an OUT player to IR). Claims process nightl
 from __future__ import annotations
 
 import argparse
+import sys
 import datetime as dt
 import itertools
 
@@ -120,6 +121,9 @@ def main():
     if not args.claims:
         return
     drops = [ix[n.strip()] for n in args.drops.split(',') if n.strip()]
+    not_mine = [P.at[d, 'name'] for d in drops if d not in mine]
+    if not_mine:
+        sys.exit(f"--drops: not on my roster: {', '.join(not_mine)}. Roster: {', '.join(P.at[i, 'name'] for i in mine)}")
     pool = [i for i in L.fa.index[:200] if P.at[i, 'inj'] not in ('OUT', 'INJURY_RESERVE')
             and len([p for p in left if p in games.get(P.at[i, 'team'], set())]) >= min(args.min_games, len(left))]
     # a claim processes at 22:00 HKT: with --include-today, today's games are already under way,
