@@ -24,15 +24,18 @@ ME = "Okc Champs 2027"
 
 
 def best_drops(L: LeagueA, team: str, give, get, k: int, keep=()) -> list[tuple[float, list[str]]]:
-    base = L.score(L.totals[team], team)
+    """Scores are vs the players who play now: anyone OUT / on IR is left out of both rosters
+    (an injured player traded away costs nothing now; his return is judged by the caller)."""
     P = L.players
+    out = [i for i in L.rosters[team] if P.at[i, "inj"] in ("OUT", "INJURY_RESERVE")]
+    base = L.score(L.with_swap(team, out, []), team)
     pool = [i for i in L.rosters[team] if i not in give and P.at[i, "inj"] not in ("OUT", "INJURY_RESERVE")
             and P.at[i, "name"] not in keep]
-    out = []
+    res = []
     for dr in itertools.combinations(pool, k) if k > 0 else [()]:
-        t = L.with_swap(team, list(give) + list(dr), list(get))
-        out.append((L.score(t, team) - base, [P.at[d, "name"] for d in dr], t))
-    return sorted(out, key=lambda x: -x[0])
+        t = L.with_swap(team, list(set(give) | set(out)) + list(dr), [g for g in get if P.at[g, "inj"] not in ("OUT", "INJURY_RESERVE")])
+        res.append((L.score(t, team) - base, [P.at[d, "name"] for d in dr], t))
+    return sorted(res, key=lambda x: -x[0])
 
 
 def form_line(P, i, cur) -> str:
@@ -61,7 +64,9 @@ def main():
     give = [ix[n.strip()] for n in args.give.split(",")]
     get = [ix[n.strip()] for n in args.get.split(",")]
     keep = {n.strip() for n in args.keep.split(",") if n.strip()}
-    partner = next(t for t, ids in L.rosters.items() if get[0] in ids)
+    partner = next((t for t, ids in L.rosters.items() if get[0] in ids), None)
+    if partner is None or partner == L.me:
+        sys.exit(f"{P.at[get[0], 'name']} is not on another team's roster (free agent? run league_a.py --sync)")
     me_k, them_k = max(0, len(get) - len(give)), max(0, len(give) - len(get))
     mine = best_drops(L, L.me, give, get, me_k, keep)
     theirs = best_drops(L, partner, get, give, them_k)
@@ -70,7 +75,11 @@ def main():
     print(f"  me:   {mine[0][0]:+.2f} cats/week" + (f" (best drop: {', '.join(mine[0][1])}; next "
           f"{', '.join(mine[1][1])} {mine[1][0]:+.2f})" if me_k and len(mine) > 1 else ""))
     print(f"  them: {theirs[0][0]:+.2f} cats/week" + (f" (their best drop: {', '.join(theirs[0][1])})" if them_k else ""))
-    t0, t1 = L.totals[L.me], mine[0][2]
+    t0 = L.with_swap(L.me, [i for i in L.rosters[L.me] if P.at[i, "inj"] in ("OUT", "INJURY_RESERVE")], [])
+    t1 = mine[0][2]
+    hurt = [P.at[i, "name"] for i in L.rosters[L.me] if P.at[i, "inj"] in ("OUT", "INJURY_RESERVE")]
+    if hurt:
+        print(f"  (vs the players who play now; left out as OUT/IR: {', '.join(hurt)})")
     print("  my categories: " + ", ".join(
         f"{c} {t0[c]:.3f}->{t1[c]:.3f}" if "%" in c else f"{c} {t0[c]:.0f}->{t1[c]:.0f}" for c in CATS))
     v = mine[0][0]
