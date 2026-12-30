@@ -112,3 +112,6 @@
 2026-12-28T12:30:00Z [A] Form model Wk11 vs Toronto: 8-1 without claims (FG% .487/.479). Hartenstein-for-Buzelis now optional insurance (FG% .492). 
 2026-12-29T04:05:00Z [A] Mara-for-Ausar re-check (form model): -0.44 me / +0.33 TOR season; this week 6-3 -> 5-4 (loses REB). REC decline. Wk11 live 3-5-1 vs Toronto, proj 6-3 (Toronto stronger: Wemby, Edwards, Barnes, Bam).
 2026-12-29T04:20:00Z [A] Mara 1-for-1 scan: every swap negative for me (best Jarrett Allen -0.17, Hartenstein -0.39, Ausar -0.44); Toronto gains each time. REC don't pursue Mara.
+2026-12-30T10:30:00Z FIX league_a_week claims with --include-today: claimed player counts from tomorrow, dropped player keeps today's games.
+2026-12-30T10:30:00Z [A] Wk11 live 6-3 vs Toronto, proj 5-4 (3PM 80.8/81.7 L). REC claim Alex Sarr, drop Matas Buzelis by Wed 30 Dec 22:00 HKT -> 6-3 (flips 3PM 84.0/81.7). 2nd claim adds nothing.
+2026-12-30T10:30:00Z [B] Wk11 402-259 vs Mamba, proj 1584 vs 1368 incl. his streaming; 7 adds left. Plan: Edey->Huerter (before Thu 31 Dec 08:00 HKT); Buzelis->T.Harris (Thu 31 14:00 - Fri 1 Jan 08:00); Huerter->Grayson Allen, Harris->Braun (Sat 2 14:00 - Sun 3 08:00); Nesmith->Brook Lopez (Sun 3 14:00 - Mon 4 08:00) -> 1786 vs 1368.

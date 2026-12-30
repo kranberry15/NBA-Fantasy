@@ -84,10 +84,13 @@ def main():
         n, md = r.rsplit(':', 1)
         ret[ix[n.strip()]] = next(p for p in days if str(days[p])[5:] == md.strip())
 
-    def final(so, roster):
+    def final(so, roster, start=None, end=None):
+        """start/end: player -> first / last scoring period he counts (claims start after today's games)."""
         f = dict(so)
+        start, end = {**ret, **(start or {})}, end or {}
         for p in left:
-            for i in sorted([i for i in roster if p in games.get(P.at[i, 'team'], set()) and p >= ret.get(i, 0)],
+            for i in sorted([i for i in roster if p in games.get(P.at[i, 'team'], set())
+                             and start.get(i, 0) <= p <= end.get(i, 10 ** 9)],
                             key=lambda i: -P.at[i, 'z_total'])[:10]:
                 for c in COLS:
                     f[c] += float(P.at[i, f"{c.lower()}_pg"])
@@ -104,8 +107,8 @@ def main():
     mine += [i for i in ret if i not in mine and i not in gone]
     fo = final(so_op, theirs)
 
-    def report(roster, label):
-        fm = final(so_me, roster)
+    def report(roster, label, start=None, end=None):
+        fm = final(so_me, roster, start, end)
         w = sum(beat(fm[c], fo[c], c) for c in CATS)
         return w, fm
 
@@ -119,17 +122,21 @@ def main():
     drops = [ix[n.strip()] for n in args.drops.split(',') if n.strip()]
     pool = [i for i in L.fa.index[:200] if P.at[i, 'inj'] not in ('OUT', 'INJURY_RESERVE')
             and len([p for p in left if p in games.get(P.at[i, 'team'], set())]) >= min(args.min_games, len(left))]
+    # a claim processes at 22:00 HKT: with --include-today, today's games are already under way,
+    # so the claimed player counts from tomorrow and the dropped player still plays today
+    claim_day = left[1] if args.include_today and len(left) > 1 else left[0]
+    print(f"  claims count from {days[claim_day]:%a %-d %b} ET games (HKT next morning)")
     singles = []
     for f in pool:
-        w1, _ = report(mine + [f], '')
+        w1, _ = report(mine + [f], '', {f: claim_day})
         singles.append((w1, f))
     singles.sort(key=lambda x: -x[0])
     cand = [f for _, f in singles[:25]]
     best = []
     for adds in itertools.combinations(cand, args.claims):
         for dr in itertools.combinations(drops, max(0, args.claims - args.open)):
-            roster = [i for i in mine if i not in dr] + list(adds)
-            w2, f2 = report(roster, '')
+            roster = list(mine) + list(adds)
+            w2, f2 = report(roster, '', {a: claim_day for a in adds}, {x: claim_day - 1 for x in dr})
             best.append((w2, sum(abs(f2[c] - fo[c]) / max(abs(fo[c]), 1e-9) * (1 if beat(f2[c], fo[c], c) else -1) for c in CATS),
                          [P.at[a, 'name'] for a in adds], [P.at[x, 'name'] for x in dr], f2))
     best.sort(key=lambda x: (-x[0], -x[1]))
